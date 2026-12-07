@@ -1,0 +1,92 @@
+/* palette sampled from the artwork: night teal, lamp light, ember */
+:root { --night: #0c181c; --deep: #132429; --lamp: #e3b566; --paper: #e8e3d5; --mist: #9fb0ad; --ember: #b4482f; --nav: 52px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-padding-top: var(--nav); }
+body { background: var(--night); color: var(--paper); font: 1.0625rem/1.7 var(--body), var(--bengali), serif; }
+img { display: block; max-width: 100%; }
+a { color: var(--lamp); }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display), serif; font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 5.2vw, 4.6rem); line-height: 1.08; }
+h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.15; margin-bottom: 28px; }
+h3 { font-size: 1.35rem; color: var(--lamp); margin: 36px 0 12px; }
+p { margin-bottom: 18px; }
+figcaption { color: var(--mist); font-size: 0.85rem; font-style: italic; margin-top: 12px; }
+
+.progress { position: fixed; z-index: 3; inset: 0 0 auto; height: 2px; background: var(--lamp); transform-origin: left; transform: scaleX(0); }
+nav { position: fixed; z-index: 2; inset: 0 0 auto; height: var(--nav); display: flex; gap: 26px; align-items: center;
+      justify-content: safe center; overflow-x: auto; padding: 0 20px; background: #0c181ce6; backdrop-filter: blur(10px); }
+nav a { color: var(--mist); text-decoration: none; font-size: 0.85rem; white-space: nowrap; }
+nav a:hover { color: var(--paper); }
+
+.hero { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 65% center; }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 20%, #0c181cb0 60%, var(--night)); }
+.hero-map { position: absolute; z-index: 1; top: calc(var(--nav) + 24px); right: 24px; width: min(220px, 28vw); aspect-ratio: 1;
+            background: center / cover; border-radius: 50%; opacity: 0.55; filter: sepia(0.5); }
+.hero-text { position: relative; z-index: 1; max-width: 1000px; padding: 120px clamp(20px, 7vw, 110px) 64px; }
+.hero-text h1 { margin-bottom: 22px; }
+.hero-text p { max-width: 56ch; }
+.author { color: var(--lamp); font-style: italic; }
+.start { display: inline-block; margin-top: 8px; padding: 12px 28px; border: 1px solid var(--lamp); border-radius: 999px; text-decoration: none; }
+.start:hover { background: var(--lamp); color: var(--night); }
+
+.chapter { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); padding: 0 clamp(20px, 5vw, 80px); }
+.chapter:nth-of-type(even) { background: var(--deep); }
+.stage { position: sticky; top: var(--nav); align-self: start; height: calc(100svh - var(--nav)); display: grid; place-content: center; }
+.art img { max-height: 70svh; margin: 0 auto; border-radius: 240px 240px 4px 4px; box-shadow: 0 0 90px #e3b5662e; }
+.art { text-align: center; max-width: 560px; }
+article { padding: 110px 0; max-width: 62ch; align-self: center; }
+dl > div { padding: 14px 0 14px 20px; border-left: 2px solid var(--ember); }
+dt { color: var(--lamp); font-weight: 700; }
+aside { margin-top: 36px; padding: 4px 24px 8px; background: #b4482f26; border-radius: 4px; }
+aside h3 { margin-top: 18px; }
+.map { margin-top: 48px; }
+.map img { width: 100%; height: 260px; object-fit: cover; border-radius: 4px; filter: sepia(0.45) brightness(0.8) saturate(0.8); transition: filter 0.4s; }
+.map img:hover { filter: none; }
+
+.wide { max-width: 1200px; margin: 0 auto; padding: 120px 24px 80px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; min-width: 720px; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+th, td { padding: 18px 16px; vertical-align: top; border-bottom: 1px solid #9fb0ad33; }
+thead th { font: 400 1.3rem var(--display), serif; color: var(--lamp); text-align: left; }
+tbody th { color: var(--mist); font-weight: 400; font-style: italic; text-align: left; }
+
+.grid { list-style: none; columns: 4 220px; column-gap: 16px; }
+.grid li { break-inside: avoid; margin-bottom: 16px; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.grid button { display: block; width: 100%; text-align: left; }
+.grid img { width: 100%; border-radius: 4px; filter: brightness(0.75); transition: filter 0.4s; }
+.grid button:hover img, .grid button:focus-visible img { filter: brightness(1.15); }
+.grid span { display: block; color: var(--mist); font-size: 0.85rem; padding-top: 6px; }
+dialog { margin: auto; padding: 20px; max-width: min(900px, 94vw); background: var(--deep); color: var(--paper); border: 0; border-radius: 8px; text-align: center; }
+dialog::backdrop { background: #050b0df2; }
+dialog img { max-height: 70svh; margin: 0 auto; }
+.controls { display: flex; justify-content: center; gap: 28px; margin-top: 16px; color: var(--lamp); }
+.credit { margin-top: 64px; text-align: center; font-size: 0.75rem; color: var(--mist); }
+.credit a { color: inherit; }
+
+@media (max-width: 860px) {
+  .chapter { grid-template-columns: 1fr; gap: 0; }
+  .stage { position: static; height: auto; padding-top: 90px; }
+  article { padding: 40px 0 80px; }
+  .hero-map { display: none; }
+}
+
+/* motion: things unsaid come out of the dark */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .hero > img { animation: surface 2.6s ease-out both; }
+  .hero-text { animation: rise 1.4s 0.7s ease-out both; }
+  dialog[open] img { animation: surface 0.6s ease-out; }
+  @supports (animation-timeline: view()) {
+    .progress { animation: grow linear both; animation-timeline: scroll(); }
+    .art img { animation: unveil linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+    .map img { animation: drift linear both; animation-timeline: view(); }
+  }
+}
+@keyframes surface { from { filter: brightness(0); transform: scale(1.08); } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes grow { to { transform: scaleX(1); } }
+@keyframes unveil { from { filter: brightness(0.1) blur(8px); } to { filter: none; } }
+@keyframes drift { from { object-position: center 20%; } to { object-position: center 80%; } }
