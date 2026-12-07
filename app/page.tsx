@@ -84,10 +84,6 @@ export default function Page() {
         <section id="gallery" className="wide">
           <h2>Gallery</h2>
           <Gallery items={gallery} />
-          {/* required by the OpenStreetMap licence wherever the map images are shown */}
-          <p className="credit">
-            Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>
-          </p>
         </section>
       </main>
     </>

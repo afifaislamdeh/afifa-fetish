@@ -1,5 +1,17 @@
 // Text is copied verbatim from the source PDF (typos included).
-export const slides = [
+export type Slide = {
+  nav: string;
+  place: string;
+  title: string;
+  caption: string;
+  alt: string;
+  text: string[];
+  listTitle?: string;
+  list?: [term: string, definition: string][];
+  note?: string;
+};
+
+export const slides: Slide[] = [
   {
     nav: 'Opening',
     place: 'Overview',

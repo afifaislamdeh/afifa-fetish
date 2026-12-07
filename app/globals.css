@@ -63,8 +63,6 @@ dialog { margin: auto; padding: 20px; max-width: min(900px, 94vw); background: v
 dialog::backdrop { background: #050b0df2; }
 dialog img { max-height: 70svh; margin: 0 auto; }
 .controls { display: flex; justify-content: center; gap: 28px; margin-top: 16px; color: var(--lamp); }
-.credit { margin-top: 64px; text-align: center; font-size: 0.75rem; color: var(--mist); }
-.credit a { color: inherit; }
 
 @media (max-width: 860px) {
   .chapter { grid-template-columns: 1fr; gap: 0; }

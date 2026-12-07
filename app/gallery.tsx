@@ -1,11 +1,13 @@
 'use client';
 import { useRef, useState } from 'react';
 
-export default function Gallery({ items }) {
-  const dialog = useRef(null);
+type Item = { src: string; alt: string; nav: string; caption: string };
+
+export default function Gallery({ items }: { items: Item[] }) {
+  const dialog = useRef<HTMLDialogElement>(null);
   const [i, setI] = useState(0);
-  const open = (n) => { setI(n); dialog.current.showModal(); };
-  const step = (d) => setI((n) => (n + d + items.length) % items.length);
+  const open = (n: number) => { setI(n); dialog.current?.showModal(); };
+  const step = (d: number) => setI((n) => (n + d + items.length) % items.length);
 
   return (
     <>
@@ -22,7 +24,7 @@ export default function Gallery({ items }) {
       <dialog
         ref={dialog}
         aria-label="Artwork viewer"
-        onClick={(e) => e.target === dialog.current && dialog.current.close()}
+        onClick={(e) => e.target === dialog.current && dialog.current?.close()}
         onKeyDown={(e) => {
           if (e.key === 'ArrowRight') step(1);
           if (e.key === 'ArrowLeft') step(-1);
@@ -34,7 +36,7 @@ export default function Gallery({ items }) {
         </figure>
         <div className="controls">
           <button type="button" onClick={() => step(-1)}>Previous</button>
-          <button type="button" onClick={() => dialog.current.close()}>Close</button>
+          <button type="button" onClick={() => dialog.current?.close()}>Close</button>
           <button type="button" onClick={() => step(1)}>Next</button>
         </div>
       </dialog>
