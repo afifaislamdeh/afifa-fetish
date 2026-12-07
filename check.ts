@@ -8,4 +8,7 @@ for (let n = 1; n <= 7; n++) assert.ok(html.includes(`id="slide-${n}"`), `missin
 const images = new Set(html.match(/\/img\/\w+\.jpg/g));
 assert.equal(images.size, 14);
 for (const src of images) assert.ok(existsSync(`out${src}`), `missing ${src}`);
+const og = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+assert.ok(og, 'missing og:image');
+assert.ok(existsSync(`out${new URL(og).pathname}`), 'og:image file not exported');
 console.log('ok: 7 slides, 14 images, nav links resolve');
