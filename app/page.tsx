@@ -1,6 +1,10 @@
 import { slides, comparison } from './slides';
 import Gallery from './gallery';
 
+function NextButton({ href, children }: { href: string; children: string }) {
+  return <a className="next" href={href}>{children}<span aria-hidden="true" /></a>;
+}
+
 export default function Page() {
   const [opening, ...chapters] = slides;
   const gallery = slides.map((s, i) => ({ src: `/img/art${i + 1}.jpg`, alt: s.alt, nav: s.nav, caption: s.caption }));
@@ -57,6 +61,9 @@ export default function Page() {
                   <img src={`/img/map${n}.jpg`} alt={`Map: ${s.place}`} loading="lazy" />
                   <figcaption>{s.place}</figcaption>
                 </figure>
+                {n < slides.length
+                  ? <NextButton href={`#slide-${n + 1}`}>{`Next: ${slides[n].nav}`}</NextButton>
+                  : <NextButton href="#comparison">Next: Comparison</NextButton>}
               </article>
             </section>
           );
@@ -79,11 +86,13 @@ export default function Page() {
               </tbody>
             </table>
           </div>
+          <NextButton href="#gallery">Next: Gallery</NextButton>
         </section>
 
         <section id="gallery" className="wide">
           <h2>Gallery</h2>
           <Gallery items={gallery} />
+          <a className="next back" href="#slide-1">Back to beginning<span aria-hidden="true" /></a>
         </section>
       </main>
     </>
