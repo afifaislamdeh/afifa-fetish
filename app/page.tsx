@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { slides, comparison, discussion, type Section } from './slides';
 import Gallery from './gallery';
+import ShareForm from './share-form';
 
 function NextButton({ href, children }: { href: string; children: string }) {
   return <a className="next" href={href}>{children}<span aria-hidden="true" /></a>;
@@ -25,9 +26,6 @@ function SectionBody({ heading, text, list, note }: Section) {
     </>
   );
 }
-
-// formsubmit.co mails each submission; the random string stands in for the address, which stays out of this public repo
-const SHARE_URL = 'https://formsubmit.co/73d3d0ff6868bf3d087720903f9fc8b2';
 
 // the discussion slide sits after the third case study (slide 5)
 const AFTER = 5;
@@ -140,15 +138,8 @@ export default function Page() {
 
         <section id="share" className="wide share">
           <h2>Share your view</h2>
-          <p id="share-terms">Contributions are optional and anonymous. Please leave out names, places, dates, and any detail that identifies a person. Shared stories are read as cultural illustrations, not as diagnoses or proof.</p>
-          <form action={SHARE_URL} method="post">
-            <label htmlFor="story">Your story or opinion</label>
-            <textarea id="story" name="story" rows={7} maxLength={4000} required aria-describedby="share-terms" />
-            <input type="hidden" name="_subject" value="New story to review" />
-            {/* honeypot: people never see it, spam bots fill it */}
-            <input type="text" name="_honey" tabIndex={-1} autoComplete="off" hidden />
-            <button type="submit">Send anonymously</button>
-          </form>
+          <p id="share-terms">Contributions are optional, and anonymous unless you choose to add your details. Please leave out names, places, dates, and any detail that identifies a person. Shared stories are read as cultural illustrations, not as diagnoses or proof.</p>
+          <ShareForm />
           <a className="next back" href="#slide-1">Back to beginning<span aria-hidden="true" /></a>
         </section>
       </main>
