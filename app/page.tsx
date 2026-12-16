@@ -140,7 +140,7 @@ export default function Page() {
 
         <section id="share" className="wide share">
           <h2>Share your view</h2>
-          <p id="share-terms">Contributions are optional, and anonymous unless you choose to add your details. Please leave out names, places, dates, and any detail that identifies a person. Shared stories are read as cultural illustrations, not as diagnoses or proof. A story you send may be shown publicly on this page, with the researcher’s reply, after review.</p>
+          <p id="share-terms">Contributions are optional, and anonymous unless you choose to add your details. Please leave out names, places, dates, and any detail that identifies a person. Shared stories are read as cultural illustrations, not as diagnoses or proof. What you send appears publicly on this page straight away, and the researcher may reply to it.</p>
           <ShareForm />
           <Suspense>
             <SharedStories />

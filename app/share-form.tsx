@@ -1,5 +1,6 @@
 'use client';
 import { startTransition, useActionState, useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { shareStory } from './actions';
 
 export default function ShareForm() {
@@ -7,10 +8,14 @@ export default function ShareForm() {
   const [named, setNamed] = useState(false);
   const form = useRef<HTMLFormElement>(null);
 
+  const router = useRouter();
+
   // clear the box only once the story is saved, so a failed send keeps what was typed
   useEffect(() => {
-    if (result.ok) form.current?.reset();
-  }, [result]);
+    if (!result.ok) return;
+    form.current?.reset();
+    router.refresh(); // shows the new story in the list below
+  }, [result, router]);
 
   return (
     <form
@@ -34,7 +39,7 @@ export default function ShareForm() {
           <input id="name" name="name" type="text" maxLength={100} autoComplete="name" required />
           <label htmlFor="contact">Email or phone (optional)</label>
           <input id="contact" name="contact" type="text" maxLength={200} />
-          <p>If your story is published, your name appears with it. Your email or phone is never shown.</p>
+          <p>Your name appears publicly with your story. Your email or phone is never shown.</p>
         </>
       )}
       <label htmlFor="story">Your story or opinion</label>

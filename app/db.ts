@@ -8,7 +8,7 @@ export type Story = {
   contact?: string;
   createdAt: Date;
   public?: boolean; // the sender was told it may be published
-  published?: boolean; // the researcher approved it
+  published?: boolean; // on the website until the researcher hides it
   reply?: string;
 };
 

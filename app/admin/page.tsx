@@ -73,7 +73,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
               <input type="hidden" name="id" value={s._id.toString()} />
               <label htmlFor={`reply-${s._id}`}>Your reply (shown publicly with the story)</label>
               <textarea id={`reply-${s._id}`} name="reply" rows={3} maxLength={4000} defaultValue={s.reply} />
-              <span>{s.published ? 'On the website' : 'Not on the website yet'}</span>
+              <span>{s.published ? 'On the website' : 'Hidden from the website'}</span>
               <button type="submit" name="published" value="yes">{s.published ? 'Save reply' : 'Publish'}</button>
               {s.published && <button type="submit" name="published" value="no">Hide</button>}
             </form>
