@@ -86,16 +86,6 @@ aside h3 { margin-top: 18px; }
 .admin article strong { color: var(--lamp); font-weight: 700; }
 .admin article time { margin-left: auto; color: var(--mist); font-size: 0.85rem; }
 .admin article p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
-.admin article form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
-.admin article label { width: 100%; color: var(--mist); font-size: 0.85rem; }
-.admin article textarea { width: 100%; padding: 10px 14px; font: inherit; color: inherit; background: var(--night); border: 1px solid #9fb0ad66; border-radius: 4px; resize: vertical; }
-.admin article form span { margin-right: auto; color: var(--mist); font-size: 0.85rem; }
-.admin article button { padding: 6px 18px; border: 1px solid var(--lamp); border-radius: 999px; color: var(--lamp); }
-.admin article .note { margin-top: 12px; color: var(--mist); font-size: 0.85rem; }
-.voices { margin: 40px 0; }
-.voices p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
-.voices strong { display: block; margin-bottom: 8px; color: var(--lamp); }
-.voices blockquote { margin: 14px 0 0; padding-left: 14px; border-left: 2px solid var(--lamp); color: var(--mist); }
 .login { display: grid; place-content: center; min-height: 100svh; }
 .login form { display: grid; gap: 12px; width: min(380px, 90vw); padding: 36px 32px; text-align: center; }
 .login p { margin: 0; color: var(--mist); }

@@ -2,8 +2,6 @@ import { Fragment } from 'react';
 import { slides, comparison, discussion, type Section } from './slides';
 import Gallery from './gallery';
 import ShareForm from './share-form';
-import SharedStories from './shared-stories';
-import { Suspense } from 'react';
 
 function NextButton({ href, children }: { href: string; children: string }) {
   return <a className="next" href={href}>{children}<span aria-hidden="true" /></a>;
@@ -140,11 +138,8 @@ export default function Page() {
 
         <section id="share" className="wide share">
           <h2>Share your view</h2>
-          <p id="share-terms">Contributions are optional, and anonymous unless you choose to add your details. Please leave out names, places, dates, and any detail that identifies a person. Shared stories are read as cultural illustrations, not as diagnoses or proof. What you send appears publicly on this page straight away, and the researcher may reply to it.</p>
+          <p id="share-terms">Contributions are optional, and anonymous unless you choose to add your details. Please leave out names, places, dates, and any detail that identifies a person. Shared stories are read as cultural illustrations, not as diagnoses or proof.</p>
           <ShareForm />
-          <Suspense>
-            <SharedStories />
-          </Suspense>
           <a className="next back" href="#slide-1">Back to beginning<span aria-hidden="true" /></a>
         </section>
       </main>

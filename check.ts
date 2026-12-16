@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { shareStory } from './app/actions.ts';
 import { MAX_AGE, newToken, passwordOk, tokenOk } from './app/admin/session.ts';
 
-// the page reads published stories per request, so ask a running server for it
+// ask a running server for the page, the same way a visitor gets it
 const server = spawn('node_modules/.bin/next', ['start', '-p', '3999'], { stdio: 'ignore' });
 process.on('exit', () => server.kill());
 let html = '';

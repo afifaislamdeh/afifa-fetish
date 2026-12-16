@@ -7,9 +7,6 @@ export type Story = {
   name?: string;
   contact?: string;
   createdAt: Date;
-  public?: boolean; // the sender was told it may be published
-  published?: boolean; // on the website until the researcher hides it
-  reply?: string;
 };
 
 // MONGODB_URI is set in .env.local on your machine and in the host's environment; never commit it
