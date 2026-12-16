@@ -52,6 +52,19 @@ aside h3 { margin-top: 18px; }
 .next span { width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; }
 .next.back span { rotate: 225deg; translate: 0 2px; }
 
+.iceberg { max-width: 480px; text-align: center; font-size: 0.9rem; }
+.iceberg ol { list-style: none; width: min(320px, 100%); margin: 0 auto 24px; line-height: 1.3; }
+.iceberg li { display: grid; align-content: center; height: 96px; }
+.iceberg li:nth-child(1) { background: #1f4e63; clip-path: polygon(50% 0, 64% 22%, 72% 16%, 100% 100%, 0 100%); padding-top: 34px; height: 130px; }
+.iceberg li:nth-child(2) { background: #2f7f86; clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%); }
+.iceberg li:nth-child(3) { background: #d9bd8f; color: var(--night); clip-path: polygon(12% 0, 88% 0, 76% 84%, 50% 100%, 25% 82%); padding-bottom: 14px; }
+.iceberg strong { font: 400 1.3rem var(--display), serif; }
+
+.share { max-width: 720px; }
+.share label { display: block; margin-bottom: 8px; color: var(--lamp); }
+.share textarea { display: block; width: 100%; padding: 14px 16px; font: inherit; color: inherit; background: var(--deep); border: 1px solid #9fb0ad66; border-radius: 4px; resize: vertical; }
+.share button { display: block; margin: 16px 0; padding: 12px 28px; border: 1px solid var(--lamp); border-radius: 999px; color: var(--lamp); }
+
 .wide { max-width: 1200px; margin: 0 auto; padding: 120px 24px 80px; }
 .scroll { overflow-x: auto; }
 table { width: 100%; min-width: 720px; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
