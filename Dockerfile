@@ -4,6 +4,7 @@ COPY package*.json ./
 RUN npm ci
 COPY . .
 ARG SITE_URL
+ARG RENDER_EXTERNAL_URL
 RUN npm run build && npm prune --omit=dev
 USER node
 EXPOSE 3000
