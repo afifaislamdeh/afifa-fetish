@@ -2,7 +2,15 @@ import { MongoClient } from 'mongodb';
 
 let connection: Promise<MongoClient> | undefined;
 
-export type Story = { story: string; name?: string; contact?: string; createdAt: Date };
+export type Story = {
+  story: string;
+  name?: string;
+  contact?: string;
+  createdAt: Date;
+  public?: boolean; // the sender was told it may be published
+  published?: boolean; // the researcher approved it
+  reply?: string;
+};
 
 // MONGODB_URI is set in .env.local on your machine and in the host's environment; never commit it
 export async function stories() {

@@ -1,10 +1,19 @@
 // run after `npm run build`: every chapter, nav target and referenced image is there
 import assert from 'node:assert';
-import { existsSync, readFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { shareStory } from './app/actions.ts';
 import { MAX_AGE, newToken, passwordOk, tokenOk } from './app/admin/session.ts';
 
-const html = readFileSync('.next/server/app/index.html', 'utf8');
+// the page reads published stories per request, so ask a running server for it
+const server = spawn('node_modules/.bin/next', ['start', '-p', '3999'], { stdio: 'ignore' });
+process.on('exit', () => server.kill());
+let html = '';
+for (let i = 0; !html && i < 50; i++) {
+  await new Promise((done) => setTimeout(done, 200));
+  html = await fetch('http://localhost:3999/').then((r) => r.text()).catch(() => '');
+}
+server.kill();
 for (const [, id] of html.matchAll(/href="#([\w-]+)"/g)) assert.ok(html.includes(`id="${id}"`), `dead link #${id}`);
 for (let n = 1; n <= 7; n++) assert.ok(html.includes(`id="slide-${n}"`), `missing slide ${n}`);
 const images = new Set(html.match(/\/img\/\w+\.jpg/g));

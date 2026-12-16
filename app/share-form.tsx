@@ -34,7 +34,7 @@ export default function ShareForm() {
           <input id="name" name="name" type="text" maxLength={100} autoComplete="name" required />
           <label htmlFor="contact">Email or phone (optional)</label>
           <input id="contact" name="contact" type="text" maxLength={200} />
-          <p>Your details are for the researcher only and are not shown on this website.</p>
+          <p>If your story is published, your name appears with it. Your email or phone is never shown.</p>
         </>
       )}
       <label htmlFor="story">Your story or opinion</label>

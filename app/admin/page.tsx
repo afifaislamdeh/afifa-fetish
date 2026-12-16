@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import type { WithId } from 'mongodb';
 import { cookies } from 'next/headers';
 import { stories, type Story } from '../db';
-import { login, logout } from './actions';
+import { login, logout, respond } from './actions';
 import { tokenOk } from './session';
 
 export const metadata: Metadata = { title: 'Admin', robots: { index: false, follow: false } };
@@ -15,7 +16,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
       <main className="admin login">
         <form action={login} className="card">
           <h1>Researcher sign in</h1>
-          <p>Stories shared by visitors are private.</p>
+          <p>Review and reply to shared stories.</p>
           <label htmlFor="password">Password</label>
           <input id="password" name="password" type="password" autoComplete="current-password" required />
           {wrong && <p role="alert">Wrong password. Try again.</p>}
@@ -26,7 +27,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
     );
   }
 
-  let list: Story[] | undefined;
+  let list: WithId<Story>[] | undefined;
   try {
     // shortcut: newest 200 only; add paging when there are more
     list = await (await stories()).find().sort({ createdAt: -1 }).limit(200).toArray();
@@ -57,8 +58,8 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
         </nav>
       )}
       {visible?.length === 0 && <p className="card">No stories here yet.</p>}
-      {visible?.map((s, i) => (
-        <article key={i} className="card">
+      {visible?.map((s) => (
+        <article key={s._id.toString()} className="card">
           <div>
             <strong>{s.name || 'Anonymous'}</strong>
             {s.contact && <span>{s.contact}</span>}
@@ -67,6 +68,18 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
             </time>
           </div>
           <p>{s.story}</p>
+          {s.public ? (
+            <form action={respond}>
+              <input type="hidden" name="id" value={s._id.toString()} />
+              <label htmlFor={`reply-${s._id}`}>Your reply (shown publicly with the story)</label>
+              <textarea id={`reply-${s._id}`} name="reply" rows={3} maxLength={4000} defaultValue={s.reply} />
+              <span>{s.published ? 'On the website' : 'Not on the website yet'}</span>
+              <button type="submit" name="published" value="yes">{s.published ? 'Save reply' : 'Publish'}</button>
+              {s.published && <button type="submit" name="published" value="no">Hide</button>}
+            </form>
+          ) : (
+            <p className="note">Sent when stories were private, so it cannot be published.</p>
+          )}
         </article>
       ))}
     </main>
